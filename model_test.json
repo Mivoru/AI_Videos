@@ -1,0 +1,18 @@
+{
+  "grok-beta": {
+    "status": 400,
+    "text": "{\"code\":\"Client specified an invalid argument\",\"error\":\"Model not found: grok-beta\"}"
+  },
+  "grok-2": {
+    "status": 404,
+    "text": "{\"code\":\"Some requested entity was not found\",\"error\":\"The model grok-2 does not exist or your team f67cc6a5-9bf3-4787-bfb2-f7e4dc864d62 does not have access to it. Please ensure you're using the correct API key. If you believe this is a mistake, please contact support and quote your team ID and the model name.\"}"
+  },
+  "grok-2-latest": {
+    "status": 404,
+    "text": "{\"code\":\"Some requested entity was not found\",\"error\":\"The model grok-2-latest does not exist or your team f67cc6a5-9bf3-4787-bfb2-f7e4dc864d62 does not have access to it. Please ensure you're using the correct API key. If you believe this is a mistake, please contact support and quote your team ID and the model name.\"}"
+  },
+  "grok-2-vision-1212": {
+    "status": 404,
+    "text": "{\"code\":\"Some requested entity was not found\",\"error\":\"The model grok-2-vision-1212 does not exist or your team f67cc6a5-9bf3-4787-bfb2-f7e4dc864d62 does not have access to it. Please ensure you're using the correct API key. If you believe this is a mistake, please contact support and quote your team ID and the model name.\"}"
+  }
+}

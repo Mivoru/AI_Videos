@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Users\promi\ProgramTests\AI_Videos\main.py", line 8, in <module>
+    from workflows import VideoGenerationWorkflow
+  File "C:\Users\promi\ProgramTests\AI_Videos\workflows.py", line 9, in <module>
+    import activities
+  File "C:\Users\promi\ProgramTests\AI_Videos\activities.py", line 12, in <module>
+    from youtube_uploader import YouTubeManager
+  File "C:\Users\promi\ProgramTests\AI_Videos\youtube_uploader.py", line 6, in <module>
+    from google.auth.transport.requests import Request
+  File "C:\Users\promi\AppData\Roaming\Python\Python313\site-packages\google\auth\transport\requests.py", line 27, in <module>
+    import requests
+  File "C:\Users\promi\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py", line 43, in <module>
+    import urllib3
+  File "C:\Users\promi\AppData\Roaming\Python\Python313\site-packages\urllib3\__init__.py", line 15, in <module>
+    from ._base_connection import _TYPE_BODY
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1022, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1118, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1217, in get_data
+KeyboardInterrupt
+^C

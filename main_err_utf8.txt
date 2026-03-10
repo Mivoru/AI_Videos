@@ -1,0 +1,74 @@
+﻿Database initialized at C:\Users\promi\ProgramTests\AI_Videos\videos.db
+Connecting to Temporal client...
+Creating DB record for topic: 'The secret of Black Holes'
+Starting VideoGenerationWorkflow for video_id: vid_1773186603...
+Workflow started with ID: video-workflow-vid_1773186603
+Waiting for workflow to complete...
+python : temporalio.exceptions.A
+pplicationError: QuotaExhaustedE
+xception: Limity jsou absolutný 
+vyŔerpßny u vÜech dostupnřch pro
+vider¨.
+At line:1 char:1
++ python main.py > main_err.txt 
+2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~
+    + CategoryInfo          : No
+t    Specified: (temporalio.exce
+..    .nřch provider¨.:String) [
+],     RemoteException
+    + FullyQualifiedErrorId : Na
+t    iveCommandError
+ 
+
+The above exception was the dire
+ct cause of the following except
+ion:
+
+temporalio.exceptions.ActivityEr
+ror: Activity task failed
+
+The above exception was the dire
+ct cause of the following except
+ion:
+
+Traceback (most recent call last
+):
+  File "C:\Users\promi\ProgramTe
+sts\AI_Videos\main.py", line 61,
+ in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "C:\Python313\Lib\asyncio
+\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio
+\runners.py", line 118, in run
+    return self._loop.run_until_
+complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio
+\base_events.py", line 725, in r
+un_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\promi\ProgramTe
+sts\AI_Videos\main.py", line 46,
+ in main
+    result = await handle.result
+()
+             ^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Users\promi\AppData\R
+oaming\Python\Python313\site-pac
+kages\temporalio\client.py", lin
+e 2988, in result
+    raise WorkflowFailureError(
+    ...<3 lines>...
+    )
+temporalio.client.WorkflowFailur
+eError: Workflow execution faile
+d

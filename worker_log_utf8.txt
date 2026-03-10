@@ -1,0 +1,2152 @@
+﻿python : 2026-03-11 00:
+45:53,645 - INFO - Gene
+rating video background
+ for prompt: A mesmeriz
+ing, swirling accretion
+ disk glows with vibran
+t, superheated plasma a
+round a supermassive bl
+ack hole. Stars and dis
+tant galaxies intensely
+ warp and distort in th
+e background due to ext
+reme gravitational lens
+ing, creating an awe-in
+spiring, cosmic spectac
+le. ({'activity_id': '3
+', 'activity_type': 'ge
+nerate_video_bg', 'atte
+mpt': 5, 'namespace': '
+default', 'task_queue':
+ 'video-generation-queu
+e', 'workflow_id': 'vid
+eo-workflow-vid_1773185
+869', 'workflow_run_id'
+: '019cda1d-2575-75d2-b
+b2d-26a4bc211039', 'wor
+kflow_type': 'VideoGene
+rationWorkflow'})
+At line:1 char:1
++ python worker.py > wo
+rker_log.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo     
+         : NotSpecifi  
+  ed: (2026-03-11 00   
+ :4...tionWorkflow'    
+}):String) [], Rem    o
+teException
+    + FullyQualifiedEr 
+   rorId : NativeComm  
+  andError
+ 
+2026-03-11 00:45:55,127
+ - INFO - Generation st
+arted successfully with
+ job ID runway_job_1773
+186355 using provider r
+unway. ({'activity_id':
+ '3', 'activity_type': 
+'generate_video_bg', 'a
+ttempt': 5, 'namespace'
+: 'default', 'task_queu
+e': 'video-generation-q
+ueue', 'workflow_id': '
+video-workflow-vid_1773
+185869', 'workflow_run_
+id': '019cda1d-2575-75d
+2-bb2d-26a4bc211039', '
+workflow_type': 'VideoG
+enerationWorkflow'})
+2026-03-11 00:45:56,342
+ - INFO - Detected mock
+ URL 'https://mock-runw
+ay-storage.com/runway_j
+ob_1773186355.mp4', gen
+erating empty black vid
+eo clip as stub... ({'a
+ctivity_id': '3', 'acti
+vity_type': 'generate_v
+ideo_bg', 'attempt': 5,
+ 'namespace': 'default'
+, 'task_queue': 'video-
+generation-queue', 'wor
+kflow_id': 'video-workf
+low-vid_1773185869', 'w
+orkflow_run_id': '019cd
+a1d-2575-75d2-bb2d-26a4
+bc211039', 'workflow_ty
+pe': 'VideoGenerationWo
+rkflow'})
+2026-03-11 00:45:56,374
+ - WARNING - Completing
+ activity as failed ({'
+activity_id': '3', 'act
+ivity_type': 'generate_
+video_bg', 'attempt': 5
+, 'namespace': 'default
+', 'task_queue': 'video
+-generation-queue', 'wo
+rkflow_id': 'video-work
+flow-vid_1773185869', '
+workflow_run_id': '019c
+da1d-2575-75d2-bb2d-26a
+4bc211039', 'workflow_t
+ype': 'VideoGenerationW
+orkflow'})
+Traceback (most recent 
+call last):
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 318, in
+ _handle_start_activity
+_task
+    result = await self
+._execute_activity(
+             ^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        start, running_
+activity, task_token, d
+ata_converter
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 669, in
+ _execute_activity
+    return await impl.e
+xecute_activity(input)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 864, in
+ execute_activity
+    return await input.
+fn(*input.args)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+ProgramTests\AI_Videos\
+activities.py", line 14
+2, in generate_video_bg
+    proc = await asynci
+o.create_subprocess_exe
+c(*cmd, stdout=asyncio.
+subprocess.PIPE, stderr
+=asyncio.subprocess.PIP
+E)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Python313\Li
+b\asyncio\subprocess.py
+", line 224, in create_
+subprocess_exec
+    transport, protocol
+ = await loop.subproces
+s_exec(
+                       
+   ^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, 
+**kwds)
+        ^^^^^^^^^^^^^^^
+^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\base_events.p
+y", line 1794, in subpr
+ocess_exec
+    transport = await s
+elf._make_subprocess_tr
+ansport(
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+        protocol, popen
+_args, False, stdin, st
+dout, stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+        bufsize, **kwar
+gs)
+        ^^^^^^^^^^^^^^^
+^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 401, in _ma
+ke_subprocess_transport
+    transp = _WindowsSu
+bprocessTransport(self,
+ protocol, args, shell,
+                       
+                  stdin
+, stdout, stderr, bufsi
+ze,
+                       
+                  waite
+r=waiter, extra=extra,
+                       
+                  **kwa
+rgs)
+  File "C:\Python313\Li
+b\asyncio\base_subproce
+ss.py", line 39, in __i
+nit__
+    self._start(args=ar
+gs, shell=shell, stdin=
+stdin, stdout=stdout,
+    ~~~~~~~~~~~^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+                stderr=
+stderr, bufsize=bufsize
+, **kwargs)
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 879, in _st
+art
+    self._proc = window
+s_utils.Popen(
+                 ~~~~~~
+~~~~~~~~~~~~~^
+        args, shell=she
+ll, stdin=stdin, stdout
+=stdout, stderr=stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize=bufsize
+, **kwargs)
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_utils
+.py", line 153, in __in
+it__
+    super().__init__(ar
+gs, stdin=stdin_rfd, st
+dout=stdout_wfd,
+    ~~~~~~~~~~~~~~~~^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+                     st
+derr=stderr_wfd, **kwds
+)
+                     ^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1038, in __init__
+    self._execute_child
+(args, executable, pree
+xec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+                       
+ pass_fds, cwd, env,
+                       
+ ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                       
+ gid, gids, uid, umask,
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+                       
+ start_new_session, pro
+cess_group)
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1550, in _execute_child
+    hp, ht, pid, tid = 
+_winapi.CreateProcess(e
+xecutable, args,
+                       
+~~~~~~~~~~~~~~~~~~~~~^^
+^^^^^^^^^^^^^^^^
+                       
+      # no special secu
+rity
+                       
+      ^^^^^^^^^^^^^^^^^
+^^^^
+    ...<4 lines>...
+                       
+      cwd,
+                       
+      ^^^^
+                       
+      startupinfo)
+                       
+      ^^^^^^^^^^^^
+FileNotFoundError: [Win
+Error 2] SystÚm nem¨×e 
+nalÚzt uvedenř soubor
+2026-03-11 00:45:56,438
+ - INFO - Generating sc
+ript for topic: The sec
+ret of Black Holes ({'a
+ctivity_id': '1', 'acti
+vity_type': 'generate_s
+cript', 'attempt': 1, '
+namespace': 'default', 
+'task_queue': 'video-ge
+neration-queue', 'workf
+low_id': 'video-workflo
+w-vid_1773186352', 'wor
+kflow_run_id': '019cda2
+4-8654-788f-83e0-ffaa64
+8ae497', 'workflow_type
+': 'VideoGenerationWork
+flow'})
+2026-03-11 00:46:01,491
+ - INFO - HTTP Request:
+ POST https://generativ
+elanguage.googleapis.co
+m/v1beta/models/gemini-
+2.5-flash:generateConte
+nt?key=AIzaSyBDchSh7Z9h
+N4_QMLuB-SG67JFXzbI_l_U
+ "HTTP/1.1 200 OK"
+2026-03-11 00:46:01,538
+ - INFO - Generating au
+dio and subtitles... ({
+'activity_id': '2', 'ac
+tivity_type': 'generate
+_audio_and_subs', 'atte
+mpt': 1, 'namespace': '
+default', 'task_queue':
+ 'video-generation-queu
+e', 'workflow_id': 'vid
+eo-workflow-vid_1773186
+352', 'workflow_run_id'
+: '019cda24-8654-788f-8
+3e0-ffaa648ae497', 'wor
+kflow_type': 'VideoGene
+rationWorkflow'})
+2026-03-11 00:46:01,539
+ - INFO - Generating au
+dio for text (length: 2
+98) using voice: en-US-
+ChristopherNeural
+2026-03-11 00:46:02,758
+ - INFO - Generating vi
+deo background for prom
+pt: A mesmerizing, high
+-definition visualizati
+on of a supermassive bl
+ack hole's event horizo
+n, surrounded by a vivi
+d, rapidly swirling acc
+retion disk of glowing 
+plasma. Distant galaxie
+s and nebulae are visib
+ly warped and distorted
+ around the black hole,
+ illustrating the extre
+me curvature of spaceti
+me. ({'activity_id': '3
+', 'activity_type': 'ge
+nerate_video_bg', 'atte
+mpt': 1, 'namespace': '
+default', 'task_queue':
+ 'video-generation-queu
+e', 'workflow_id': 'vid
+eo-workflow-vid_1773186
+352', 'workflow_run_id'
+: '019cda24-8654-788f-8
+3e0-ffaa648ae497', 'wor
+kflow_type': 'VideoGene
+rationWorkflow'})
+2026-03-11 00:46:03,957
+ - INFO - Generation st
+arted successfully with
+ job ID runway_job_1773
+186363 using provider r
+unway. ({'activity_id':
+ '3', 'activity_type': 
+'generate_video_bg', 'a
+ttempt': 1, 'namespace'
+: 'default', 'task_queu
+e': 'video-generation-q
+ueue', 'workflow_id': '
+video-workflow-vid_1773
+186352', 'workflow_run_
+id': '019cda24-8654-788
+f-83e0-ffaa648ae497', '
+workflow_type': 'VideoG
+enerationWorkflow'})
+2026-03-11 00:46:04,954
+ - INFO - Detected mock
+ URL 'https://mock-runw
+ay-storage.com/runway_j
+ob_1773186363.mp4', gen
+erating empty black vid
+eo clip as stub... ({'a
+ctivity_id': '3', 'acti
+vity_type': 'generate_v
+ideo_bg', 'attempt': 1,
+ 'namespace': 'default'
+, 'task_queue': 'video-
+generation-queue', 'wor
+kflow_id': 'video-workf
+low-vid_1773186352', 'w
+orkflow_run_id': '019cd
+a24-8654-788f-83e0-ffaa
+648ae497', 'workflow_ty
+pe': 'VideoGenerationWo
+rkflow'})
+2026-03-11 00:46:04,986
+ - WARNING - Completing
+ activity as failed ({'
+activity_id': '3', 'act
+ivity_type': 'generate_
+video_bg', 'attempt': 1
+, 'namespace': 'default
+', 'task_queue': 'video
+-generation-queue', 'wo
+rkflow_id': 'video-work
+flow-vid_1773186352', '
+workflow_run_id': '019c
+da24-8654-788f-83e0-ffa
+a648ae497', 'workflow_t
+ype': 'VideoGenerationW
+orkflow'})
+Traceback (most recent 
+call last):
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 318, in
+ _handle_start_activity
+_task
+    result = await self
+._execute_activity(
+             ^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        start, running_
+activity, task_token, d
+ata_converter
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 669, in
+ _execute_activity
+    return await impl.e
+xecute_activity(input)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 864, in
+ execute_activity
+    return await input.
+fn(*input.args)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+ProgramTests\AI_Videos\
+activities.py", line 14
+2, in generate_video_bg
+    proc = await asynci
+o.create_subprocess_exe
+c(*cmd, stdout=asyncio.
+subprocess.PIPE, stderr
+=asyncio.subprocess.PIP
+E)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Python313\Li
+b\asyncio\subprocess.py
+", line 224, in create_
+subprocess_exec
+    transport, protocol
+ = await loop.subproces
+s_exec(
+                       
+   ^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, 
+**kwds)
+        ^^^^^^^^^^^^^^^
+^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\base_events.p
+y", line 1794, in subpr
+ocess_exec
+    transport = await s
+elf._make_subprocess_tr
+ansport(
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+        protocol, popen
+_args, False, stdin, st
+dout, stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+        bufsize, **kwar
+gs)
+        ^^^^^^^^^^^^^^^
+^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 401, in _ma
+ke_subprocess_transport
+    transp = _WindowsSu
+bprocessTransport(self,
+ protocol, args, shell,
+                       
+                  stdin
+, stdout, stderr, bufsi
+ze,
+                       
+                  waite
+r=waiter, extra=extra,
+                       
+                  **kwa
+rgs)
+  File "C:\Python313\Li
+b\asyncio\base_subproce
+ss.py", line 39, in __i
+nit__
+    self._start(args=ar
+gs, shell=shell, stdin=
+stdin, stdout=stdout,
+    ~~~~~~~~~~~^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+                stderr=
+stderr, bufsize=bufsize
+, **kwargs)
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 879, in _st
+art
+    self._proc = window
+s_utils.Popen(
+                 ~~~~~~
+~~~~~~~~~~~~~^
+        args, shell=she
+ll, stdin=stdin, stdout
+=stdout, stderr=stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize=bufsize
+, **kwargs)
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_utils
+.py", line 153, in __in
+it__
+    super().__init__(ar
+gs, stdin=stdin_rfd, st
+dout=stdout_wfd,
+    ~~~~~~~~~~~~~~~~^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+                     st
+derr=stderr_wfd, **kwds
+)
+                     ^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1038, in __init__
+    self._execute_child
+(args, executable, pree
+xec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+                       
+ pass_fds, cwd, env,
+                       
+ ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                       
+ gid, gids, uid, umask,
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+                       
+ start_new_session, pro
+cess_group)
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1550, in _execute_child
+    hp, ht, pid, tid = 
+_winapi.CreateProcess(e
+xecutable, args,
+                       
+~~~~~~~~~~~~~~~~~~~~~^^
+^^^^^^^^^^^^^^^^
+                       
+      # no special secu
+rity
+                       
+      ^^^^^^^^^^^^^^^^^
+^^^^
+    ...<4 lines>...
+                       
+      cwd,
+                       
+      ^^^^
+                       
+      startupinfo)
+                       
+      ^^^^^^^^^^^^
+FileNotFoundError: [Win
+Error 2] SystÚm nem¨×e 
+nalÚzt uvedenř soubor
+2026-03-11 00:46:06,695
+ - INFO - Audio success
+fully saved to C:\Users
+\promi\AppData\Local\Te
+mp\audio_1773186361.mp3
+2026-03-11 00:46:06,695
+ - INFO - Extracting ti
+mestamps from C:\Users\
+promi\AppData\Local\Tem
+p\audio_1773186361.mp3 
+using faster-whisper 'b
+ase' model.
+2026-03-11 00:46:08,217
+ - INFO - HTTP Request:
+ GET https://huggingfac
+e.co/api/models/Systran
+/faster-whisper-base/re
+vision/main "HTTP/1.1 2
+00 OK"
+2026-03-11 00:46:10,174
+ - INFO - Processing au
+dio with duration 00:21
+.312
+2026-03-11 00:46:12,375
+ - INFO - Detected lang
+uage 'en' with probabil
+ity 1.00
+2026-03-11 00:46:15,020
+ - INFO - Generating vi
+deo background for prom
+pt: A mesmerizing, high
+-definition visualizati
+on of a supermassive bl
+ack hole's event horizo
+n, surrounded by a vivi
+d, rapidly swirling acc
+retion disk of glowing 
+plasma. Distant galaxie
+s and nebulae are visib
+ly warped and distorted
+ around the black hole,
+ illustrating the extre
+me curvature of spaceti
+me. ({'activity_id': '3
+', 'activity_type': 'ge
+nerate_video_bg', 'atte
+mpt': 2, 'namespace': '
+default', 'task_queue':
+ 'video-generation-queu
+e', 'workflow_id': 'vid
+eo-workflow-vid_1773186
+352', 'workflow_run_id'
+: '019cda24-8654-788f-8
+3e0-ffaa648ae497', 'wor
+kflow_type': 'VideoGene
+rationWorkflow'})
+2026-03-11 00:46:16,396
+ - INFO - Extracted 44 
+words with timestamps.
+2026-03-11 00:46:16,464
+ - INFO - Generation st
+arted successfully with
+ job ID kling_job_17731
+86376 using provider kl
+ing. ({'activity_id': '
+3', 'activity_type': 'g
+enerate_video_bg', 'att
+empt': 2, 'namespace': 
+'default', 'task_queue'
+: 'video-generation-que
+ue', 'workflow_id': 'vi
+deo-workflow-vid_177318
+6352', 'workflow_run_id
+': '019cda24-8654-788f-
+83e0-ffaa648ae497', 'wo
+rkflow_type': 'VideoGen
+erationWorkflow'})
+2026-03-11 00:46:17,642
+ - INFO - Detected mock
+ URL 'https://mock-klin
+g-storage.com/kling_job
+_1773186376.mp4', gener
+ating empty black video
+ clip as stub... ({'act
+ivity_id': '3', 'activi
+ty_type': 'generate_vid
+eo_bg', 'attempt': 2, '
+namespace': 'default', 
+'task_queue': 'video-ge
+neration-queue', 'workf
+low_id': 'video-workflo
+w-vid_1773186352', 'wor
+kflow_run_id': '019cda2
+4-8654-788f-83e0-ffaa64
+8ae497', 'workflow_type
+': 'VideoGenerationWork
+flow'})
+2026-03-11 00:46:17,675
+ - WARNING - Completing
+ activity as failed ({'
+activity_id': '3', 'act
+ivity_type': 'generate_
+video_bg', 'attempt': 2
+, 'namespace': 'default
+', 'task_queue': 'video
+-generation-queue', 'wo
+rkflow_id': 'video-work
+flow-vid_1773186352', '
+workflow_run_id': '019c
+da24-8654-788f-83e0-ffa
+a648ae497', 'workflow_t
+ype': 'VideoGenerationW
+orkflow'})
+Traceback (most recent 
+call last):
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 318, in
+ _handle_start_activity
+_task
+    result = await self
+._execute_activity(
+             ^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        start, running_
+activity, task_token, d
+ata_converter
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 669, in
+ _execute_activity
+    return await impl.e
+xecute_activity(input)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 864, in
+ execute_activity
+    return await input.
+fn(*input.args)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+ProgramTests\AI_Videos\
+activities.py", line 14
+2, in generate_video_bg
+    proc = await asynci
+o.create_subprocess_exe
+c(*cmd, stdout=asyncio.
+subprocess.PIPE, stderr
+=asyncio.subprocess.PIP
+E)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Python313\Li
+b\asyncio\subprocess.py
+", line 224, in create_
+subprocess_exec
+    transport, protocol
+ = await loop.subproces
+s_exec(
+                       
+   ^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, 
+**kwds)
+        ^^^^^^^^^^^^^^^
+^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\base_events.p
+y", line 1794, in subpr
+ocess_exec
+    transport = await s
+elf._make_subprocess_tr
+ansport(
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+        protocol, popen
+_args, False, stdin, st
+dout, stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+        bufsize, **kwar
+gs)
+        ^^^^^^^^^^^^^^^
+^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 401, in _ma
+ke_subprocess_transport
+    transp = _WindowsSu
+bprocessTransport(self,
+ protocol, args, shell,
+                       
+                  stdin
+, stdout, stderr, bufsi
+ze,
+                       
+                  waite
+r=waiter, extra=extra,
+                       
+                  **kwa
+rgs)
+  File "C:\Python313\Li
+b\asyncio\base_subproce
+ss.py", line 39, in __i
+nit__
+    self._start(args=ar
+gs, shell=shell, stdin=
+stdin, stdout=stdout,
+    ~~~~~~~~~~~^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+                stderr=
+stderr, bufsize=bufsize
+, **kwargs)
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 879, in _st
+art
+    self._proc = window
+s_utils.Popen(
+                 ~~~~~~
+~~~~~~~~~~~~~^
+        args, shell=she
+ll, stdin=stdin, stdout
+=stdout, stderr=stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize=bufsize
+, **kwargs)
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_utils
+.py", line 153, in __in
+it__
+    super().__init__(ar
+gs, stdin=stdin_rfd, st
+dout=stdout_wfd,
+    ~~~~~~~~~~~~~~~~^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+                     st
+derr=stderr_wfd, **kwds
+)
+                     ^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1038, in __init__
+    self._execute_child
+(args, executable, pree
+xec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+                       
+ pass_fds, cwd, env,
+                       
+ ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                       
+ gid, gids, uid, umask,
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+                       
+ start_new_session, pro
+cess_group)
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1550, in _execute_child
+    hp, ht, pid, tid = 
+_winapi.CreateProcess(e
+xecutable, args,
+                       
+~~~~~~~~~~~~~~~~~~~~~^^
+^^^^^^^^^^^^^^^^
+                       
+      # no special secu
+rity
+                       
+      ^^^^^^^^^^^^^^^^^
+^^^^
+    ...<4 lines>...
+                       
+      cwd,
+                       
+      ^^^^
+                       
+      startupinfo)
+                       
+      ^^^^^^^^^^^^
+FileNotFoundError: [Win
+Error 2] SystÚm nem¨×e 
+nalÚzt uvedenř soubor
+2026-03-11 00:46:17,696
+ - INFO - Generating AS
+S subtitles to C:\Users
+\promi\AppData\Local\Te
+mp\subs_1773186361.ass
+2026-03-11 00:46:17,700
+ - INFO - ASS subtitles
+ generated successfully
+: C:\Users\promi\AppDat
+a\Local\Temp\subs_17731
+86361.ass
+2026-03-11 00:46:32,705
+ - INFO - Generating vi
+deo background for prom
+pt: A mesmerizing, high
+-definition visualizati
+on of a supermassive bl
+ack hole's event horizo
+n, surrounded by a vivi
+d, rapidly swirling acc
+retion disk of glowing 
+plasma. Distant galaxie
+s and nebulae are visib
+ly warped and distorted
+ around the black hole,
+ illustrating the extre
+me curvature of spaceti
+me. ({'activity_id': '3
+', 'activity_type': 'ge
+nerate_video_bg', 'atte
+mpt': 3, 'namespace': '
+default', 'task_queue':
+ 'video-generation-queu
+e', 'workflow_id': 'vid
+eo-workflow-vid_1773186
+352', 'workflow_run_id'
+: '019cda24-8654-788f-8
+3e0-ffaa648ae497', 'wor
+kflow_type': 'VideoGene
+rationWorkflow'})
+2026-03-11 00:46:33,838
+ - INFO - Generation st
+arted successfully with
+ job ID kling_job_17731
+86393 using provider kl
+ing. ({'activity_id': '
+3', 'activity_type': 'g
+enerate_video_bg', 'att
+empt': 3, 'namespace': 
+'default', 'task_queue'
+: 'video-generation-que
+ue', 'workflow_id': 'vi
+deo-workflow-vid_177318
+6352', 'workflow_run_id
+': '019cda24-8654-788f-
+83e0-ffaa648ae497', 'wo
+rkflow_type': 'VideoGen
+erationWorkflow'})
+2026-03-11 00:46:34,995
+ - INFO - Detected mock
+ URL 'https://mock-klin
+g-storage.com/kling_job
+_1773186393.mp4', gener
+ating empty black video
+ clip as stub... ({'act
+ivity_id': '3', 'activi
+ty_type': 'generate_vid
+eo_bg', 'attempt': 3, '
+namespace': 'default', 
+'task_queue': 'video-ge
+neration-queue', 'workf
+low_id': 'video-workflo
+w-vid_1773186352', 'wor
+kflow_run_id': '019cda2
+4-8654-788f-83e0-ffaa64
+8ae497', 'workflow_type
+': 'VideoGenerationWork
+flow'})
+2026-03-11 00:46:35,029
+ - WARNING - Completing
+ activity as failed ({'
+activity_id': '3', 'act
+ivity_type': 'generate_
+video_bg', 'attempt': 3
+, 'namespace': 'default
+', 'task_queue': 'video
+-generation-queue', 'wo
+rkflow_id': 'video-work
+flow-vid_1773186352', '
+workflow_run_id': '019c
+da24-8654-788f-83e0-ffa
+a648ae497', 'workflow_t
+ype': 'VideoGenerationW
+orkflow'})
+Traceback (most recent 
+call last):
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 318, in
+ _handle_start_activity
+_task
+    result = await self
+._execute_activity(
+             ^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        start, running_
+activity, task_token, d
+ata_converter
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 669, in
+ _execute_activity
+    return await impl.e
+xecute_activity(input)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 864, in
+ execute_activity
+    return await input.
+fn(*input.args)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+ProgramTests\AI_Videos\
+activities.py", line 14
+2, in generate_video_bg
+    proc = await asynci
+o.create_subprocess_exe
+c(*cmd, stdout=asyncio.
+subprocess.PIPE, stderr
+=asyncio.subprocess.PIP
+E)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Python313\Li
+b\asyncio\subprocess.py
+", line 224, in create_
+subprocess_exec
+    transport, protocol
+ = await loop.subproces
+s_exec(
+                       
+   ^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, 
+**kwds)
+        ^^^^^^^^^^^^^^^
+^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\base_events.p
+y", line 1794, in subpr
+ocess_exec
+    transport = await s
+elf._make_subprocess_tr
+ansport(
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+        protocol, popen
+_args, False, stdin, st
+dout, stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+        bufsize, **kwar
+gs)
+        ^^^^^^^^^^^^^^^
+^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 401, in _ma
+ke_subprocess_transport
+    transp = _WindowsSu
+bprocessTransport(self,
+ protocol, args, shell,
+                       
+                  stdin
+, stdout, stderr, bufsi
+ze,
+                       
+                  waite
+r=waiter, extra=extra,
+                       
+                  **kwa
+rgs)
+  File "C:\Python313\Li
+b\asyncio\base_subproce
+ss.py", line 39, in __i
+nit__
+    self._start(args=ar
+gs, shell=shell, stdin=
+stdin, stdout=stdout,
+    ~~~~~~~~~~~^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+                stderr=
+stderr, bufsize=bufsize
+, **kwargs)
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 879, in _st
+art
+    self._proc = window
+s_utils.Popen(
+                 ~~~~~~
+~~~~~~~~~~~~~^
+        args, shell=she
+ll, stdin=stdin, stdout
+=stdout, stderr=stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize=bufsize
+, **kwargs)
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_utils
+.py", line 153, in __in
+it__
+    super().__init__(ar
+gs, stdin=stdin_rfd, st
+dout=stdout_wfd,
+    ~~~~~~~~~~~~~~~~^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+                     st
+derr=stderr_wfd, **kwds
+)
+                     ^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1038, in __init__
+    self._execute_child
+(args, executable, pree
+xec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+                       
+ pass_fds, cwd, env,
+                       
+ ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                       
+ gid, gids, uid, umask,
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+                       
+ start_new_session, pro
+cess_group)
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1550, in _execute_child
+    hp, ht, pid, tid = 
+_winapi.CreateProcess(e
+xecutable, args,
+                       
+~~~~~~~~~~~~~~~~~~~~~^^
+^^^^^^^^^^^^^^^^
+                       
+      # no special secu
+rity
+                       
+      ^^^^^^^^^^^^^^^^^
+^^^^
+    ...<4 lines>...
+                       
+      cwd,
+                       
+      ^^^^
+                       
+      startupinfo)
+                       
+      ^^^^^^^^^^^^
+FileNotFoundError: [Win
+Error 2] SystÚm nem¨×e 
+nalÚzt uvedenř soubor
+2026-03-11 00:46:47,050
+ - INFO - Generating vi
+deo background for prom
+pt: A mesmerizing, swir
+ling accretion disk glo
+ws with vibrant, superh
+eated plasma around a s
+upermassive black hole.
+ Stars and distant gala
+xies intensely warp and
+ distort in the backgro
+und due to extreme grav
+itational lensing, crea
+ting an awe-inspiring, 
+cosmic spectacle. ({'ac
+tivity_id': '3', 'activ
+ity_type': 'generate_vi
+deo_bg', 'attempt': 6, 
+'namespace': 'default',
+ 'task_queue': 'video-g
+eneration-queue', 'work
+flow_id': 'video-workfl
+ow-vid_1773185869', 'wo
+rkflow_run_id': '019cda
+1d-2575-75d2-bb2d-26a4b
+c211039', 'workflow_typ
+e': 'VideoGenerationWor
+kflow'})
+2026-03-11 00:46:48,316
+ - INFO - Generation st
+arted successfully with
+ job ID kling_job_17731
+86408 using provider kl
+ing. ({'activity_id': '
+3', 'activity_type': 'g
+enerate_video_bg', 'att
+empt': 6, 'namespace': 
+'default', 'task_queue'
+: 'video-generation-que
+ue', 'workflow_id': 'vi
+deo-workflow-vid_177318
+5869', 'workflow_run_id
+': '019cda1d-2575-75d2-
+bb2d-26a4bc211039', 'wo
+rkflow_type': 'VideoGen
+erationWorkflow'})
+2026-03-11 00:46:49,515
+ - INFO - Detected mock
+ URL 'https://mock-klin
+g-storage.com/kling_job
+_1773186408.mp4', gener
+ating empty black video
+ clip as stub... ({'act
+ivity_id': '3', 'activi
+ty_type': 'generate_vid
+eo_bg', 'attempt': 6, '
+namespace': 'default', 
+'task_queue': 'video-ge
+neration-queue', 'workf
+low_id': 'video-workflo
+w-vid_1773185869', 'wor
+kflow_run_id': '019cda1
+d-2575-75d2-bb2d-26a4bc
+211039', 'workflow_type
+': 'VideoGenerationWork
+flow'})
+2026-03-11 00:46:49,535
+ - WARNING - Completing
+ activity as failed ({'
+activity_id': '3', 'act
+ivity_type': 'generate_
+video_bg', 'attempt': 6
+, 'namespace': 'default
+', 'task_queue': 'video
+-generation-queue', 'wo
+rkflow_id': 'video-work
+flow-vid_1773185869', '
+workflow_run_id': '019c
+da1d-2575-75d2-bb2d-26a
+4bc211039', 'workflow_t
+ype': 'VideoGenerationW
+orkflow'})
+Traceback (most recent 
+call last):
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 318, in
+ _handle_start_activity
+_task
+    result = await self
+._execute_activity(
+             ^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        start, running_
+activity, task_token, d
+ata_converter
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 669, in
+ _execute_activity
+    return await impl.e
+xecute_activity(input)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 864, in
+ execute_activity
+    return await input.
+fn(*input.args)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+ProgramTests\AI_Videos\
+activities.py", line 14
+2, in generate_video_bg
+    proc = await asynci
+o.create_subprocess_exe
+c(*cmd, stdout=asyncio.
+subprocess.PIPE, stderr
+=asyncio.subprocess.PIP
+E)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Python313\Li
+b\asyncio\subprocess.py
+", line 224, in create_
+subprocess_exec
+    transport, protocol
+ = await loop.subproces
+s_exec(
+                       
+   ^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, 
+**kwds)
+        ^^^^^^^^^^^^^^^
+^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\base_events.p
+y", line 1794, in subpr
+ocess_exec
+    transport = await s
+elf._make_subprocess_tr
+ansport(
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+        protocol, popen
+_args, False, stdin, st
+dout, stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+        bufsize, **kwar
+gs)
+        ^^^^^^^^^^^^^^^
+^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 401, in _ma
+ke_subprocess_transport
+    transp = _WindowsSu
+bprocessTransport(self,
+ protocol, args, shell,
+                       
+                  stdin
+, stdout, stderr, bufsi
+ze,
+                       
+                  waite
+r=waiter, extra=extra,
+                       
+                  **kwa
+rgs)
+  File "C:\Python313\Li
+b\asyncio\base_subproce
+ss.py", line 39, in __i
+nit__
+    self._start(args=ar
+gs, shell=shell, stdin=
+stdin, stdout=stdout,
+    ~~~~~~~~~~~^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+                stderr=
+stderr, bufsize=bufsize
+, **kwargs)
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 879, in _st
+art
+    self._proc = window
+s_utils.Popen(
+                 ~~~~~~
+~~~~~~~~~~~~~^
+        args, shell=she
+ll, stdin=stdin, stdout
+=stdout, stderr=stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize=bufsize
+, **kwargs)
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_utils
+.py", line 153, in __in
+it__
+    super().__init__(ar
+gs, stdin=stdin_rfd, st
+dout=stdout_wfd,
+    ~~~~~~~~~~~~~~~~^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+                     st
+derr=stderr_wfd, **kwds
+)
+                     ^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1038, in __init__
+    self._execute_child
+(args, executable, pree
+xec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+                       
+ pass_fds, cwd, env,
+                       
+ ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                       
+ gid, gids, uid, umask,
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+                       
+ start_new_session, pro
+cess_group)
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1550, in _execute_child
+    hp, ht, pid, tid = 
+_winapi.CreateProcess(e
+xecutable, args,
+                       
+~~~~~~~~~~~~~~~~~~~~~^^
+^^^^^^^^^^^^^^^^
+                       
+      # no special secu
+rity
+                       
+      ^^^^^^^^^^^^^^^^^
+^^^^
+    ...<4 lines>...
+                       
+      cwd,
+                       
+      ^^^^
+                       
+      startupinfo)
+                       
+      ^^^^^^^^^^^^
+FileNotFoundError: [Win
+Error 2] SystÚm nem¨×e 
+nalÚzt uvedenř soubor
+2026-03-11 00:46:57,557
+ - INFO - Generating vi
+deo background for prom
+pt: A mesmerizing, high
+-definition visualizati
+on of a supermassive bl
+ack hole's event horizo
+n, surrounded by a vivi
+d, rapidly swirling acc
+retion disk of glowing 
+plasma. Distant galaxie
+s and nebulae are visib
+ly warped and distorted
+ around the black hole,
+ illustrating the extre
+me curvature of spaceti
+me. ({'activity_id': '3
+', 'activity_type': 'ge
+nerate_video_bg', 'atte
+mpt': 4, 'namespace': '
+default', 'task_queue':
+ 'video-generation-queu
+e', 'workflow_id': 'vid
+eo-workflow-vid_1773186
+352', 'workflow_run_id'
+: '019cda24-8654-788f-8
+3e0-ffaa648ae497', 'wor
+kflow_type': 'VideoGene
+rationWorkflow'})
+2026-03-11 00:46:58,667
+ - INFO - Generation st
+arted successfully with
+ job ID kling_job_17731
+86418 using provider kl
+ing. ({'activity_id': '
+3', 'activity_type': 'g
+enerate_video_bg', 'att
+empt': 4, 'namespace': 
+'default', 'task_queue'
+: 'video-generation-que
+ue', 'workflow_id': 'vi
+deo-workflow-vid_177318
+6352', 'workflow_run_id
+': '019cda24-8654-788f-
+83e0-ffaa648ae497', 'wo
+rkflow_type': 'VideoGen
+erationWorkflow'})
+2026-03-11 00:46:59,926
+ - INFO - Detected mock
+ URL 'https://mock-klin
+g-storage.com/kling_job
+_1773186418.mp4', gener
+ating empty black video
+ clip as stub... ({'act
+ivity_id': '3', 'activi
+ty_type': 'generate_vid
+eo_bg', 'attempt': 4, '
+namespace': 'default', 
+'task_queue': 'video-ge
+neration-queue', 'workf
+low_id': 'video-workflo
+w-vid_1773186352', 'wor
+kflow_run_id': '019cda2
+4-8654-788f-83e0-ffaa64
+8ae497', 'workflow_type
+': 'VideoGenerationWork
+flow'})
+2026-03-11 00:46:59,940
+ - WARNING - Completing
+ activity as failed ({'
+activity_id': '3', 'act
+ivity_type': 'generate_
+video_bg', 'attempt': 4
+, 'namespace': 'default
+', 'task_queue': 'video
+-generation-queue', 'wo
+rkflow_id': 'video-work
+flow-vid_1773186352', '
+workflow_run_id': '019c
+da24-8654-788f-83e0-ffa
+a648ae497', 'workflow_t
+ype': 'VideoGenerationW
+orkflow'})
+Traceback (most recent 
+call last):
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 318, in
+ _handle_start_activity
+_task
+    result = await self
+._execute_activity(
+             ^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        start, running_
+activity, task_token, d
+ata_converter
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 669, in
+ _execute_activity
+    return await impl.e
+xecute_activity(input)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 864, in
+ execute_activity
+    return await input.
+fn(*input.args)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+ProgramTests\AI_Videos\
+activities.py", line 14
+2, in generate_video_bg
+    proc = await asynci
+o.create_subprocess_exe
+c(*cmd, stdout=asyncio.
+subprocess.PIPE, stderr
+=asyncio.subprocess.PIP
+E)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Python313\Li
+b\asyncio\subprocess.py
+", line 224, in create_
+subprocess_exec
+    transport, protocol
+ = await loop.subproces
+s_exec(
+                       
+   ^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, 
+**kwds)
+        ^^^^^^^^^^^^^^^
+^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\base_events.p
+y", line 1794, in subpr
+ocess_exec
+    transport = await s
+elf._make_subprocess_tr
+ansport(
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+        protocol, popen
+_args, False, stdin, st
+dout, stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+        bufsize, **kwar
+gs)
+        ^^^^^^^^^^^^^^^
+^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 401, in _ma
+ke_subprocess_transport
+    transp = _WindowsSu
+bprocessTransport(self,
+ protocol, args, shell,
+                       
+                  stdin
+, stdout, stderr, bufsi
+ze,
+                       
+                  waite
+r=waiter, extra=extra,
+                       
+                  **kwa
+rgs)
+  File "C:\Python313\Li
+b\asyncio\base_subproce
+ss.py", line 39, in __i
+nit__
+    self._start(args=ar
+gs, shell=shell, stdin=
+stdin, stdout=stdout,
+    ~~~~~~~~~~~^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+                stderr=
+stderr, bufsize=bufsize
+, **kwargs)
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 879, in _st
+art
+    self._proc = window
+s_utils.Popen(
+                 ~~~~~~
+~~~~~~~~~~~~~^
+        args, shell=she
+ll, stdin=stdin, stdout
+=stdout, stderr=stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize=bufsize
+, **kwargs)
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_utils
+.py", line 153, in __in
+it__
+    super().__init__(ar
+gs, stdin=stdin_rfd, st
+dout=stdout_wfd,
+    ~~~~~~~~~~~~~~~~^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+                     st
+derr=stderr_wfd, **kwds
+)
+                     ^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1038, in __init__
+    self._execute_child
+(args, executable, pree
+xec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+                       
+ pass_fds, cwd, env,
+                       
+ ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                       
+ gid, gids, uid, umask,
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+                       
+ start_new_session, pro
+cess_group)
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1550, in _execute_child
+    hp, ht, pid, tid = 
+_winapi.CreateProcess(e
+xecutable, args,
+                       
+~~~~~~~~~~~~~~~~~~~~~^^
+^^^^^^^^^^^^^^^^
+                       
+      # no special secu
+rity
+                       
+      ^^^^^^^^^^^^^^^^^
+^^^^
+    ...<4 lines>...
+                       
+      cwd,
+                       
+      ^^^^
+                       
+      startupinfo)
+                       
+      ^^^^^^^^^^^^
+FileNotFoundError: [Win
+Error 2] SystÚm nem¨×e 
+nalÚzt uvedenř soubor
+2026-03-11 00:47:33,722
+ - INFO - Generating vi
+deo background for prom
+pt: A mesmerizing, high
+-definition visualizati
+on of a supermassive bl
+ack hole's event horizo
+n, surrounded by a vivi
+d, rapidly swirling acc
+retion disk of glowing 
+plasma. Distant galaxie
+s and nebulae are visib
+ly warped and distorted
+ around the black hole,
+ illustrating the extre
+me curvature of spaceti
+me. ({'activity_id': '3
+', 'activity_type': 'ge
+nerate_video_bg', 'atte
+mpt': 5, 'namespace': '
+default', 'task_queue':
+ 'video-generation-queu
+e', 'workflow_id': 'vid
+eo-workflow-vid_1773186
+352', 'workflow_run_id'
+: '019cda24-8654-788f-8
+3e0-ffaa648ae497', 'wor
+kflow_type': 'VideoGene
+rationWorkflow'})
+2026-03-11 00:47:34,996
+ - INFO - Generation st
+arted successfully with
+ job ID kling_job_17731
+86454 using provider kl
+ing. ({'activity_id': '
+3', 'activity_type': 'g
+enerate_video_bg', 'att
+empt': 5, 'namespace': 
+'default', 'task_queue'
+: 'video-generation-que
+ue', 'workflow_id': 'vi
+deo-workflow-vid_177318
+6352', 'workflow_run_id
+': '019cda24-8654-788f-
+83e0-ffaa648ae497', 'wo
+rkflow_type': 'VideoGen
+erationWorkflow'})
+2026-03-11 00:47:36,093
+ - INFO - Detected mock
+ URL 'https://mock-klin
+g-storage.com/kling_job
+_1773186454.mp4', gener
+ating empty black video
+ clip as stub... ({'act
+ivity_id': '3', 'activi
+ty_type': 'generate_vid
+eo_bg', 'attempt': 5, '
+namespace': 'default', 
+'task_queue': 'video-ge
+neration-queue', 'workf
+low_id': 'video-workflo
+w-vid_1773186352', 'wor
+kflow_run_id': '019cda2
+4-8654-788f-83e0-ffaa64
+8ae497', 'workflow_type
+': 'VideoGenerationWork
+flow'})
+2026-03-11 00:47:36,125
+ - WARNING - Completing
+ activity as failed ({'
+activity_id': '3', 'act
+ivity_type': 'generate_
+video_bg', 'attempt': 5
+, 'namespace': 'default
+', 'task_queue': 'video
+-generation-queue', 'wo
+rkflow_id': 'video-work
+flow-vid_1773186352', '
+workflow_run_id': '019c
+da24-8654-788f-83e0-ffa
+a648ae497', 'workflow_t
+ype': 'VideoGenerationW
+orkflow'})
+Traceback (most recent 
+call last):
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 318, in
+ _handle_start_activity
+_task
+    result = await self
+._execute_activity(
+             ^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
+        start, running_
+activity, task_token, d
+ata_converter
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 669, in
+ _execute_activity
+    return await impl.e
+xecute_activity(input)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+AppData\Roaming\Python\
+Python313\site-packages
+\temporalio\worker\_act
+ivity.py", line 864, in
+ execute_activity
+    return await input.
+fn(*input.args)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^
+  File "C:\Users\promi\
+ProgramTests\AI_Videos\
+activities.py", line 14
+2, in generate_video_bg
+    proc = await asynci
+o.create_subprocess_exe
+c(*cmd, stdout=asyncio.
+subprocess.PIPE, stderr
+=asyncio.subprocess.PIP
+E)
+           ^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^
+  File "C:\Python313\Li
+b\asyncio\subprocess.py
+", line 224, in create_
+subprocess_exec
+    transport, protocol
+ = await loop.subproces
+s_exec(
+                       
+   ^^^^^^^^^^^^^^^^^^^^
+^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, 
+**kwds)
+        ^^^^^^^^^^^^^^^
+^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\base_events.p
+y", line 1794, in subpr
+ocess_exec
+    transport = await s
+elf._make_subprocess_tr
+ansport(
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^
+        protocol, popen
+_args, False, stdin, st
+dout, stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^
+        bufsize, **kwar
+gs)
+        ^^^^^^^^^^^^^^^
+^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 401, in _ma
+ke_subprocess_transport
+    transp = _WindowsSu
+bprocessTransport(self,
+ protocol, args, shell,
+                       
+                  stdin
+, stdout, stderr, bufsi
+ze,
+                       
+                  waite
+r=waiter, extra=extra,
+                       
+                  **kwa
+rgs)
+  File "C:\Python313\Li
+b\asyncio\base_subproce
+ss.py", line 39, in __i
+nit__
+    self._start(args=ar
+gs, shell=shell, stdin=
+stdin, stdout=stdout,
+    ~~~~~~~~~~~^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+                stderr=
+stderr, bufsize=bufsize
+, **kwargs)
+                ^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_event
+s.py", line 879, in _st
+art
+    self._proc = window
+s_utils.Popen(
+                 ~~~~~~
+~~~~~~~~~~~~~^
+        args, shell=she
+ll, stdin=stdin, stdout
+=stdout, stderr=stderr,
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize=bufsize
+, **kwargs)
+        ^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\asyncio\windows_utils
+.py", line 153, in __in
+it__
+    super().__init__(ar
+gs, stdin=stdin_rfd, st
+dout=stdout_wfd,
+    ~~~~~~~~~~~~~~~~^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^
+                     st
+derr=stderr_wfd, **kwds
+)
+                     ^^
+^^^^^^^^^^^^^^^^^^^^^^^
+^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1038, in __init__
+    self._execute_child
+(args, executable, pree
+xec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^
+                       
+ pass_fds, cwd, env,
+                       
+ ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                       
+ gid, gids, uid, umask,
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+                       
+ start_new_session, pro
+cess_group)
+                       
+ ^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^
+  File "C:\Python313\Li
+b\subprocess.py", line 
+1550, in _execute_child
+    hp, ht, pid, tid = 
+_winapi.CreateProcess(e
+xecutable, args,
+                       
+~~~~~~~~~~~~~~~~~~~~~^^
+^^^^^^^^^^^^^^^^
+                       
+      # no special secu
+rity
+                       
+      ^^^^^^^^^^^^^^^^^
+^^^^
+    ...<4 lines>...
+                       
+      cwd,
+                       
+      ^^^^
+                       
+      startupinfo)
+                       
+      ^^^^^^^^^^^^
+FileNotFoundError: [Win
+Error 2] SystÚm nem¨×e 
+nalÚzt uvedenř soubor
