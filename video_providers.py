@@ -173,6 +173,203 @@ class RunwayProvider(VideoProvider):
         }
 
 
+class GrokVideoProvider(VideoProvider):
+    """Implementace VideoProvider pro xAI Grok API."""
+    
+    def __init__(self):
+        self.api_key = os.getenv("GROK_API_KEY")
+        if not self.api_key:
+            logger.warning("GROK_API_KEY is not set.")
+        
+        self.api_url = "https://api.x.ai/v1/videos/generations"
+        self.status_url = "https://api.x.ai/v1/videos"
+
+    async def generate_video(self, prompt: str) -> str:
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json"
+        }
+        
+        data = {
+            "model": "grok-imagine-video",
+            "prompt": prompt,
+            "aspect_ratio": "9:16",
+            "resolution": "720p",
+            "duration": 10
+        }
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.post(self.api_url, headers=headers, json=data)
+            response.raise_for_status()
+            result = response.json()
+            return result["request_id"]
+        
+    async def check_status(self, job_id: str) -> Dict[str, Any]:
+        headers = {
+            "Authorization": f"Bearer {self.api_key}"
+        }
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.get(f"{self.status_url}/{job_id}", headers=headers)
+            response.raise_for_status()
+            result = response.json()
+            
+            logger.info(f"Grok API status response: {result}")
+            
+            if result.get("status") == "done":
+                return {
+                    "status": "completed",
+                    "video_url": result["video"]["url"]
+                }
+            else:
+                return {"status": "processing"}
+
+
+class JSON2VideoProvider(VideoProvider):
+    """Implementace VideoProvider pro JSON2Video API."""
+    
+    def __init__(self):
+        self.api_key = os.getenv("JSON2VIDEO_API_KEY")
+        if not self.api_key:
+            logger.warning("JSON2VIDEO_API_KEY is not set.")
+        
+        self.api_url = "https://api.json2video.com/v1/videos"
+
+    async def generate_video(self, prompt: str) -> str:
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json"
+        }
+        
+        data = {
+            "script": prompt,
+            "resolution": "720p",
+            "duration": 10
+        }
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.post(self.api_url, headers=headers, json=data)
+            response.raise_for_status()
+            result = response.json()
+            return result["id"]
+        
+    async def check_status(self, job_id: str) -> Dict[str, Any]:
+        headers = {
+            "Authorization": f"Bearer {self.api_key}"
+        }
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.get(f"{self.api_url}/{job_id}", headers=headers)
+            response.raise_for_status()
+            result = response.json()
+            
+            if result.get("status") == "completed":
+                return {
+                    "status": "completed",
+                    "video_url": result["url"]
+                }
+            else:
+                return {"status": "processing"}
+
+
+class CreatomateProvider(VideoProvider):
+    """Implementace VideoProvider pro Creatomate API."""
+    
+    def __init__(self):
+        self.api_key = os.getenv("CREATOMATE_API_KEY")
+        if not self.api_key:
+            logger.warning("CREATOMATE_API_KEY is not set.")
+        
+        self.api_url = "https://api.creatomate.com/v1/renders"
+
+    async def generate_video(self, prompt: str) -> str:
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json"
+        }
+        
+        data = {
+            "template_id": "some_template",  # Assuming a template is needed
+            "modifications": [
+                {
+                    "name": "text",
+                    "text": prompt
+                }
+            ]
+        }
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.post(self.api_url, headers=headers, json=data)
+            response.raise_for_status()
+            result = response.json()
+            return result["id"]
+        
+    async def check_status(self, job_id: str) -> Dict[str, Any]:
+        headers = {
+            "Authorization": f"Bearer {self.api_key}"
+        }
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.get(f"{self.api_url}/{job_id}", headers=headers)
+            response.raise_for_status()
+            result = response.json()
+            
+            if result.get("status") == "succeeded":
+                return {
+                    "status": "completed",
+                    "video_url": result["url"]
+                }
+            else:
+                return {"status": "processing"}
+
+
+class MinimaxProvider(VideoProvider):
+    """Implementace VideoProvider pro Minimax API."""
+    
+    def __init__(self):
+        self.api_key = os.getenv("MINIMAX_API_KEY")
+        if not self.api_key:
+            logger.warning("MINIMAX_API_KEY is not set.")
+        
+        self.api_url = "https://api.minimax.chat/v1/video_generation"
+
+    async def generate_video(self, prompt: str) -> str:
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json"
+        }
+        
+        data = {
+            "prompt": prompt,
+            "model": "video-01",
+            "aspect_ratio": "9:16"
+        }
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.post(self.api_url, headers=headers, json=data)
+            response.raise_for_status()
+            result = response.json()
+            return result["task_id"]
+        
+    async def check_status(self, job_id: str) -> Dict[str, Any]:
+        headers = {
+            "Authorization": f"Bearer {self.api_key}"
+        }
+        
+        async with httpx.AsyncClient() as client:
+            response = await client.get(f"{self.api_url}/status/{job_id}", headers=headers)
+            response.raise_for_status()
+            result = response.json()
+            
+            if result.get("status") == "success":
+                return {
+                    "status": "completed",
+                    "video_url": result["video_url"]
+                }
+            else:
+                return {"status": "processing"}
+
+
 class ProviderManager:
     """Správce, který vybírá vhodného poskytovatele s ohledem na databázi limitů."""
     
@@ -180,15 +377,19 @@ class ProviderManager:
         # Inicializace dostupných providerů a namapování názvů tabulky k instancím
         self.providers: Dict[str, VideoProvider] = {
             "kling": KlingProvider(),
-            "runway": RunwayProvider()
+            "runway": RunwayProvider(),
+            "grok": GrokVideoProvider(),
+            "json2video": JSON2VideoProvider(),
+            "creatomate": CreatomateProvider(),
+            "minimax": MinimaxProvider()
         }
 
     def get_available_provider(self) -> Optional[str]:
-        """Najde v tabulce prvního dostupného providera pod denním limitem."""
+        """Najde v tabulce prvního dostupného providera pod denním limitem, prioritně podle priority."""
         with get_db_connection() as conn:
             cursor = conn.cursor()
             cursor.execute(
-                "SELECT provider_name FROM api_quotas WHERE used_today < daily_limit ORDER BY RANDOM() LIMIT 1"
+                "SELECT provider_name FROM api_quotas WHERE used_today < daily_limit ORDER BY priority DESC, RANDOM() LIMIT 1"
             )
             row = cursor.fetchone()
             if row:
@@ -270,8 +471,12 @@ if __name__ == "__main__":
         # Insert test quotas if not present
         with get_db_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute("INSERT OR IGNORE INTO api_quotas (provider_name, daily_limit, reset_timestamp) VALUES ('kling', 10, datetime('now', '+1 day'))")
-            cursor.execute("INSERT OR IGNORE INTO api_quotas (provider_name, daily_limit, reset_timestamp) VALUES ('runway', 5, datetime('now', '+1 day'))")
+            cursor.execute("INSERT OR IGNORE INTO api_quotas (provider_name, daily_limit, reset_timestamp, priority) VALUES ('kling', 10, datetime('now', '+1 day'), 0)")
+            cursor.execute("INSERT OR IGNORE INTO api_quotas (provider_name, daily_limit, reset_timestamp, priority) VALUES ('runway', 5, datetime('now', '+1 day'), 0)")
+            cursor.execute("INSERT OR IGNORE INTO api_quotas (provider_name, daily_limit, reset_timestamp, priority) VALUES ('grok', 20, datetime('now', '+1 day'), 10)")
+            cursor.execute("INSERT OR IGNORE INTO api_quotas (provider_name, daily_limit, reset_timestamp, priority) VALUES ('json2video', 15, datetime('now', '+1 day'), 0)")
+            cursor.execute("INSERT OR IGNORE INTO api_quotas (provider_name, daily_limit, reset_timestamp, priority) VALUES ('creatomate', 12, datetime('now', '+1 day'), 0)")
+            cursor.execute("INSERT OR IGNORE INTO api_quotas (provider_name, daily_limit, reset_timestamp, priority) VALUES ('minimax', 8, datetime('now', '+1 day'), 0)")
             
         print("\n--- Testování ProviderManageru ---")
         manager = ProviderManager()

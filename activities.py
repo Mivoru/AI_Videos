@@ -115,16 +115,16 @@ async def generate_video_bg(bg_prompt: str) -> str:
     
     # Polling status
     video_url = None
-    for _ in range(40): # Max wait time around ~20 mins (30s * 40)
+    for _ in range(60): # Max wait time around ~30 mins (30s * 60)
         status_info = await provider.check_status(job_id)
         if status_info.get("status") == "completed":
-            video_url = status_info.get("url")
+            video_url = status_info.get("video_url")
             break
         elif status_info.get("status") == "failed":
             raise Exception(f"Video generation failed at provider {provider_name}.")
             
-        # Záměrně prodlouženo simulované "spící" okno na 5s, ale v realu klidně 30s
-        await asyncio.sleep(5)
+        # Záměrně prodlouženo simulované "spící" okno na 30s
+        await asyncio.sleep(30)
     
     if not video_url:
         raise TimeoutError("Video generation polling timed out.")

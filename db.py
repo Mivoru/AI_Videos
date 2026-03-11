@@ -1,8 +1,11 @@
 import os
 import sqlite3
+import logging
 from contextlib import contextmanager
 from pathlib import Path
 from dotenv import load_dotenv
+
+logger = logging.getLogger(__name__)
 
 # Configures the path relative to this script
 BASE_DIR = Path(__file__).resolve().parent
@@ -47,7 +50,16 @@ def initialize_db():
         schema_sql = f.read()
         
     with get_db_connection() as conn:
-        conn.executescript(schema_sql)
+        # Split schema into statements
+        statements = [stmt.strip() for stmt in schema_sql.split(';') if stmt.strip()]
+        for stmt in statements:
+            try:
+                conn.execute(stmt)
+            except sqlite3.OperationalError as e:
+                if "duplicate column name" in str(e):
+                    logger.warning(f"Ignoring duplicate column error: {e}")
+                else:
+                    raise
         print(f"Database initialized at {os.getenv('DB_PATH', DEFAULT_DB_PATH)}")
 
 if __name__ == "__main__":
