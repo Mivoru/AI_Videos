@@ -6,3 +6,5 @@ __pycache__/
 *.mp4
 *.ass
 *.srt
+client_secret*.json
+token.pickle
